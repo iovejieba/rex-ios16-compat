@@ -1,0 +1,12 @@
+{
+ "path": "build/libiOS16CompatExt.dylib",
+ "size": 152119,
+ "funcs": 211,
+ "datas": 176,
+ "text_off": 688,
+ "data_off": 16384,
+ "link_off": 32768,
+ "symbols": 387,
+ "trie_len": 89496,
+ "sha256": "474651feb9b589c304ebd4e33fca8a20b8d3b3fc5c9594d62b7865c3f3281f1e"
+}

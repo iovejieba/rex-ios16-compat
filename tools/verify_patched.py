@@ -163,6 +163,9 @@ def main():
             # 主二进制自己定义的（本地私有符号、weak_lookup 目标）也不算
             if nm in self_defs:
                 continue
+            # C / ObjC 符号：oracle 只覆盖 1.2 用过的，不能据此判定 iOS16 缺失
+            if not (nm.startswith("_$s") or nm.startswith("_$S")):
+                continue
             if native16 and nm not in native16:
                 unresolved_native += 1
                 (soft if i["weak"] else fatal).append(("native", nm))

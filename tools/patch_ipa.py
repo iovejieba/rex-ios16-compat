@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--compat-dir", required=True, help="含 libiOS16Compat.dylib 的目录")
     ap.add_argument("--ext", required=True, help="libiOS16CompatExt.dylib 路径")
     ap.add_argument("--worklist", default="work/1.3_port_worklist.csv")
+    ap.add_argument("--manifest", default=None,
+                    help="ext 库的符号清单（默认自动找 data/symbols_v2.json）")
     ap.add_argument("--min-os", default="16.0")
     a = ap.parse_args()
 
@@ -125,13 +127,14 @@ def main():
     mo = rexport.MachO(rexport.rd(exe))
     print(f"  原始 ncmds={mo.ncmds}  slack={mo.first_sect_off - mo.lc_end}")
 
-    # 目标符号
+    # 目标符号：所有需要改指向的（排除 native-ok / self-framework / 已剔除的 C 符号）
     targets, needweak = set(), set()
     if os.path.exists(a.worklist):
         for row in csv.DictReader(open(a.worklist, encoding="utf-8")):
-            if row["route"] in ("NEEDS-NEW-SHIM", "reuse-compat"):
-                targets.add(row["name"])
-            if row["route"] == "NEEDS-NEW-SHIM":
+            if row["route"] in ("native-ok", "self-framework"):
+                continue
+            targets.add(row["name"])
+            if row["route"] in ("NEEDS-NEW-SHIM", "newly-route-to-compat"):
                 needweak.add(row["name"])
 
     print("插入 load commands ...")
@@ -141,25 +144,37 @@ def main():
     print(f"  libiOS16CompatExt ordinal={ord_ext}")
 
     # 分流：ext 负责 1.3 新增缺口，compat 只负责 1.2 时代已有的覆盖
-    ext_json = None
-    for cand in ("data/symbols.json", "repo/data/symbols.json",
-                 os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              "..", "repo", "data", "symbols.json")):
-        if os.path.exists(cand):
-            ext_json = cand
-            break
+    ext_json = a.manifest
     if not ext_json:
-        raise SystemExit("找不到 data/symbols.json（ext 库的符号清单）")
+        for cand in ("repo/data/symbols_v2.json", "data/symbols_v2.json",
+                     "repo/data/symbols.json", "data/symbols.json"):
+            if os.path.exists(cand):
+                ext_json = cand
+                break
+    if not ext_json or not os.path.exists(ext_json):
+        raise SystemExit("找不到 ext 库的符号清单（--manifest 指定）")
     ext_names = {s["name"] for s in json.load(open(ext_json, encoding="utf-8"))["symbols"]}
     print(f"  ext 清单: {ext_json}  ({len(ext_names)} 个符号)")
 
     ext_targets = targets & ext_names
     compat_targets = (targets - ext_targets)
-    # 兜底：compat 里确实有定义、但被分到别的类的符号，也一并指向 compat
+
+    # 已判定为 iOS16 原生就有的符号（C / 老 ObjC）：保持原样，既不路由也不改 weak。
+    dropped = set()
+    for cand in ("repo/data/symbols_v2.json", "data/symbols_v2.json"):
+        if os.path.exists(cand):
+            dropped = {n for n in json.load(open(cand, encoding="utf-8"))
+                       .get("dropped_native", [])}
+            break
+    if dropped:
+        ext_targets -= dropped
+        compat_targets -= dropped
+        needweak -= dropped
+        print(f"  保持直连系统库（iOS16 原生）: {len(dropped)} 个")
+    # 兜底：compat 里确实有定义、且在候选清单内的符号，也一并指向 compat。
     compat_defs = symdefs_of(os.path.join(a.compat_dir, "libiOS16Compat.dylib"))
-    rescue = {row["name"] for row in csv.DictReader(open(a.worklist, encoding="utf-8"))
-              if row["name"] in compat_defs and row["name"] not in ext_targets} \
-        if os.path.exists(a.worklist) else set()
+    rescue = {n for n in targets
+              if n in compat_defs and n not in ext_targets and n not in dropped}
     compat_targets |= rescue
     if rescue:
         print(f"  兜底补指向 compat: {len(rescue)} 个")

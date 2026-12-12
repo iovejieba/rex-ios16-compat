@@ -1,0 +1,2409 @@
+{
+ "total": 387,
+ "kinds": {
+  "data": 176,
+  "function": 211
+ },
+ "families": {
+  "AppIntents": 83,
+  "CryptoKit": 9,
+  "Foundation": 67,
+  "MusicKit": 30,
+  "Network": 1,
+  "SwiftUI": 106,
+  "UIKit": 9,
+  "WidgetKit": 21,
+  "libswiftCore": 35,
+  "libswiftUniformTypeIdentifiers": 3,
+  "libswift_Concurrency": 4,
+  "libswiftos": 13,
+  "AuthenticationServices": 1,
+  "CloudKit": 1,
+  "Vision": 2,
+  "libswiftDispatch": 1,
+  "libswift_StringProcessing": 1
+ },
+ "symbols": [
+  {
+   "name": "_$s10AppIntents09_SupportsA12DependenciesMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumP8RawValueSY_s25LosslessStringConvertibleTn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumPAA0A5ValueTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumPAA26StaticDisplayRepresentableTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumPSYTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A5ValueMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A5ValuePAA07_IntentC0Tb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A5ValuePAA24PersistentlyIdentifiableTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A5ValuePAA24TypeDisplayRepresentableTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP04openA7WhenRunSbvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP11descriptionAA0C11DescriptionVSgvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP13PerformResultAC_AA0cE0Tn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP14SummaryContentAC_AA09ParameterD0Tn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP14isDiscoverableSbvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP14supportedModesAA0cE0VvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP16parameterSummary0E7ContentQzvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP20authenticationPolicyAA0c14AuthenticationE0OvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP23allowedExecutionTargetsAA0ceF0VvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP5title10Foundation23LocalizedStringResourceVvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentP7perform13PerformResultQzyYaKFTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAA09_SupportsA12DependenciesTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAA24PersistentlyIdentifiableTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPxycfCTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12IntentDialogVMn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12IntentResultMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12SystemIntentMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12SystemIntentPAA0aD0Tb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12_IntentValueMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12_IntentValueP0D4TypeAC_AaBTn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12_IntentValueP13SpecificationAC_AA08ResolverE0Tn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12_IntentValueP13UnwrappedTypeAC_AaBTn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12_IntentValueP28defaultResolverSpecification0G0QzvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents15IntentParameterC12wrappedValuexvg",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents15IntentParameterCMn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents19AudioPlaybackIntentMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents19AudioPlaybackIntentPAA06SystemE0Tb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents21DisplayRepresentationVMn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents21IntentResultContainerVMn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents21IntentResultContainerVyxq_q0_q1_GAA0cD0AAMc",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24CaseDisplayRepresentableMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24CaseDisplayRepresentableP04caseD15RepresentationsSDyxAA0D14RepresentationVGvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24CaseDisplayRepresentableP10Foundation40CustomLocalizedStringResourceConvertibleTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24CaseDisplayRepresentablePAAE23localizedStringResource10Foundation09LocalizedgH0Vvg",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24CaseDisplayRepresentablePSHTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24CaseDisplayRepresentablePs0C8IterableTb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24PersistentlyIdentifiableMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24PersistentlyIdentifiableP20persistentIdentifierSSvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24TypeDisplayRepresentableMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24TypeDisplayRepresentableP04typeD14RepresentationAA0cdG0VvgZTq",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents26StaticDisplayRepresentableMp",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents26StaticDisplayRepresentablePAA04CasedE0Tb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents26StaticDisplayRepresentablePAA04TypedE0Tb",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s13PerformResult10AppIntents0C6IntentPTl",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s13Specification10AppIntents12_IntentValuePTl",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s13UnwrappedType10AppIntents12_IntentValuePTl",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s14SummaryContent10AppIntents0C6IntentPTl",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s9ValueType10AppIntents07_IntentA0PTl",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$sSS10AppIntentsE18IntentInputOptionsVMn",
+   "kind": "data",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit0aB5ErrorOs0C0AAMc",
+   "kind": "data",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit12SHA256DigestV11descriptionSSvg",
+   "kind": "data",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit3AESO3GCMO9SealedBoxV8combined10Foundation4DataVSgvg",
+   "kind": "data",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit8InsecureO10SHA1DigestVMn",
+   "kind": "data",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit8InsecureO10SHA1DigestVSTAAMc",
+   "kind": "data",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation10URLRequestV15timeoutIntervalSdvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation10URLRequestV23httpShouldHandleCookiesSbvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVAASo11NSDimensionCRbzrlE11FormatStyleV9UnitWidthVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVAASo11NSDimensionCRbzrlE11FormatStyleVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation12DateIntervalVSEAAMc",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation12DateIntervalVSeAAMc",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation13URLComponentsV24percentEncodedQueryItemsSayAA12URLQueryItemVGSgvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation13URLComponentsV4userSSSgvs",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation13URLComponentsV8passwordSSSgvs",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation14DateComponentsV07isValidB0Sbvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation17URLResourceValuesV13totalFileSizeSiSgvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation17URLResourceValuesV19volumeTotalCapacitySiSgvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation17URLResourceValuesV22fileResourceIdentifierSo9NSCopying_So14NSSecureCodingSo8NSObjectpSgvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation23LocalizedStringResourceVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation26MeasurementFormatUnitUsageVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation40CustomLocalizedStringResourceConvertibleMp",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation40CustomLocalizedStringResourceConvertibleP09localizeddE0AA0cdE0VvgTq",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$sSS10FoundationE17LocalizationValueVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$sSy10FoundationE36decomposedStringWithCanonicalMappingSSvg",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVMn",
+   "kind": "data",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit011ApplicationA6PlayerC5QueueC7EntriesVSlAAMc",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit011ApplicationA6PlayerC5QueueC7entriesAE7EntriesVvgTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit011ApplicationA6PlayerC5queueAC5QueueCvgTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit08PlayableA4ItemMp",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC12currentEntryAE0F0VSgvgTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC16objectWillChange7Combine12AnyPublisherVyyts5NeverOGvgTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV13transientItemAA08PlayableaG0_pSgvg",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV2idSSvg",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV4ItemOMn",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV4itemAG4ItemOSgvg",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryVMn",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5StateC12playbackRateSfvgTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5StateC12playbackRateSfvsTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5StateC16objectWillChange7Combine12AnyPublisherVyyts5NeverOGvgTj",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit4SongVSQAAMc",
+   "kind": "data",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7Network6NWPathV11isExpensiveSbvg",
+   "kind": "data",
+   "family": "Network",
+   "refs": 1
+  },
+  {
+   "name": "_$s11Coordinator7SwiftUI29UIViewControllerRepresentablePTl",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s20UIViewControllerType7SwiftUI0aB13RepresentablePTl",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI10GridLayoutVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14LayoutSubviewsVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14NavigationLinkVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14NavigationLinkVyxq_GAA4ViewAAMc",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI16_TransformEffectVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV18isLuminanceReducedSbvg",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV18isLuminanceReducedSbvpMV",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 3
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV18isLuminanceReducedSbvs",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV31accessibilityReduceTransparencySbvg",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV31accessibilityReduceTransparencySbvpMV",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 4
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV6locale10Foundation6LocaleVvg",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV6locale10Foundation6LocaleVvpMV",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV6locale10Foundation6LocaleVvs",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI22ContainerRelativeShapeVAA0E0AAMc",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI22ContainerRelativeShapeVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI22LayoutPriorityTraitKeyVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI23_ContainerShapeModifierVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI23_ContainerShapeModifierVyxGAA04ViewE0AAMc",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI25ListRowBackgroundTraitKeyVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableMp",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP04makecD07context0cD4TypeQzAA0cdE7ContextVyxG_tFTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP06updatecD0_7contexty0cD4TypeQz_AA0cdE7ContextVyxGtFTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP09dismantlecD0_11coordinatory0cD4TypeQz_11CoordinatorQztFZTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP12sizeThatFits_06uiViewD07contextSo6CGSizeVSgAA08ProposedJ4SizeV_0cD4TypeQzAA0cdE7ContextVyxGtFTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP15makeCoordinator0G0QzyFTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentableP19_identifiedViewTree2inAA011_IdentifiedgH0O0cD4TypeQz_tFTq",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAA4ViewTb",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE4bodys5NeverOvg",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4GridVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4LinkVyxGAA4ViewAAMc",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4PathV02cgC0So9CGPathRefavg",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI6ToggleVyxGAA4ViewAAMc",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI7GridRowVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI7SectionVMn",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$sSi7SwiftUI18_FormatSpecifiableAAMc",
+   "kind": "data",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s5UIKit24UICellConfigurationStateV13isHighlightedSbvg",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s5UIKit26UIListContentConfigurationV15ImagePropertiesV9tintColorSo7UIColorCSgvg",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s5UIKit26UIListContentConfigurationV15imagePropertiesAC05ImageF0Vvg",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s5UIKit28NSDiffableDataSourceSnapshotV13numberOfItemsSivg",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo20UICollectionViewCellC5UIKitE26configurationUpdateHandleryAB_AC24UICellConfigurationStateVtcSgvs",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0Vvg",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0VvpMV",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0Vvs",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A13RenderingModeVMn",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A21AccentedRenderingModeVMn",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A4InfoV4kindSSvg",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A6CenterC15reloadTimelines6ofKindySS_tFTj",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A6CenterC24getCurrentConfigurationsyyys6ResultOySayAA0A4InfoVGs5Error_pGcFTj",
+   "kind": "data",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$sSJ13hexDigitValueSiSgvg",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSL1goiySbx_xtFZTj",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sST22_copyToContiguousArrays0cD0Vy7ElementQzGyFTj",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss12LazySequenceVMn",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss12Zip2SequenceVMn",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss12_ArrayBufferV7_natives011_ContiguousaB0VyxGvg",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss13ManagedBufferCMo",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss15FlattenSequenceVMn",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss15FlattenSequenceVsSlRzSl7ElementRpzrlE5IndexVMn",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss16DurationProtocolP1doiyxx_SitFZTj",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss17_NativeDictionaryV7_valuesSpyq_Gvg",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt64V9hashValueSivg",
+   "kind": "data",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$s22UniformTypeIdentifiers6UTTypeVSQAAMc",
+   "kind": "data",
+   "family": "libswiftUniformTypeIdentifiers",
+   "refs": 1
+  },
+  {
+   "name": "_$sScs12ContinuationV11TerminationOMn",
+   "kind": "data",
+   "family": "libswift_Concurrency",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os12OSSignpostIDV8rawValues6UInt64Vvg",
+   "kind": "data",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os12OSSignposterV9logHandleSo03OS_a1_C0Cvg",
+   "kind": "data",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os23OSSignpostIntervalStateC10signpostIDAA0bF0Vvg",
+   "kind": "data",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os23OSSignpostIntervalStateCMn",
+   "kind": "data",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo9OS_os_logC0B0E16signpostsEnabledSbvg",
+   "kind": "data",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumPAAE28defaultResolverSpecificationQrvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A4EnumPAAE28defaultResolverSpecificationQrvpZQOMQ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE04openA7WhenRunSbvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE11descriptionAA0C11DescriptionVSgvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE14supportedModesAA0cE0VvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE16parameterSummaryQrvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOMQ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE20authenticationPolicyAA0c14AuthenticationE0OvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE20persistentIdentifierSSvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents0A6IntentPAAE23allowedExecutionTargetsAA0ceF0VvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12IntentDialogVMa",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents12IntentResultPAAE6resultAA0cD9ContainerVys5NeverOA3HGyAIRszrlFZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents15IntentParameterCA2A0A4Enum9ValueTypeRpzrlE5title11description7default07requestF6Dialog0k14DisambiguationL023inputConnectionBehavior15supportedValuesACyxG10Foundation23LocalizedStringResourceV_AQSg09UnwrappedG0QzSgYtAA0cL0VSgAxA05InputoP0OYtSayAFGtcfC",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents15IntentParameterCAA10Foundation3URLV9ValueTypeRtzrlE5title11description7default07requestG6Dialog23inputConnectionBehaviorACyxGAD23LocalizedStringResourceV_APSg09UnwrappedH0QzSgAA0cM0VSgAA05InputoP0OYttcfC",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents15IntentParameterCAASS9ValueTypeRtzrlE5title11description7default12inputOptions07requestE6Dialog0J18ConnectionBehaviorACyxG10Foundation23LocalizedStringResourceV_AOSg09UnwrappedF0QzSgYtSSAAE0c5InputK0VSgAA0cM0VSgAA0unO0OYttcfC",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents21DisplayRepresentationV13stringLiteralACSS_tcfC",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents21DisplayRepresentationVMa",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents23InputConnectionBehaviorO7defaultyA2CmFWC",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents23InputConnectionBehaviorOMa",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents24PersistentlyIdentifiablePAAE20persistentIdentifierSSvgZ",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents25TypeDisplayRepresentationV13stringLiteralACSS_tcfC",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$s10AppIntents25TypeDisplayRepresentationVMa",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_$sSS10AppIntentsE18IntentInputOptionsVMa",
+   "kind": "function",
+   "family": "AppIntents",
+   "refs": 1
+  },
+  {
+   "name": "_OBJC_CLASS_$_ASWebAuthenticationSessionCallback",
+   "kind": "data",
+   "family": "AuthenticationServices",
+   "refs": 1
+  },
+  {
+   "name": "_$s8CloudKit12CKSyncEngineC5EventO15didFetchChangesyA2E03DidgH0VcAEmFWC",
+   "kind": "function",
+   "family": "CloudKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit0aB5ErrorO22incorrectParameterSizeyA2CmFWC",
+   "kind": "function",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit0aB5ErrorOMa",
+   "kind": "function",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit12SymmetricKeyV15withUnsafeBytesyxxSWKXEKlF",
+   "kind": "function",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9CryptoKit3AESO3GCMO9SealedBoxV8combinedAG10Foundation4DataV_tcfC",
+   "kind": "function",
+   "family": "CryptoKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0AA11MeasurementVAASo11NSDimensionCRbzrlEABVyqd___GAL9UnitWidthVyqd____G_AA0hbJ5UsageVyqd__GAA013FloatingPointbC0VySdGSgtAMRszAKRbd__lFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11FormatStylePAAs8DurationVAAE05UnitsbC0VRszrlE5units7allowed5width16maximumUnitCount09zeroValueE011valueLength14fractionalPartAGShyAG0J0VG_AG0J5WidthVSiSgAG04ZeromE15DisplayStrategyVAtG010FractionalqtU0VtFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementV5value4unitACyxGSd_xtcfC",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVAASo11NSDimensionCRbzrlE11FormatStyleV6localeyAGyx_GAA6LocaleVF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVAASo11NSDimensionCRbzrlE11FormatStyleV9UnitWidthV11abbreviatedAIyx__GvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVAASo11NSDimensionCRbzrlE11FormatStyleVyx_GAafAMc",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation11MeasurementVAASo11NSDimensionCRbzrlE9formattedy12FormatOutputQyd__qd__AA0E5StyleRd__ACyxG0E5InputRtd__lF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation12CharacterSetV18urlFragmentAllowedACvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation12CharacterSetV6insert12charactersInySNys7UnicodeO6ScalarVG_tF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation12DateIntervalV12intersection4withACSgAC_tF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation13__DataStorageC8capacityACSi_tcfc",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzluig",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation18IntegerFormatStyleV8groupingyACyxGAA06NumbercD13ConfigurationO8GroupingVF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation23LocalizedStringResourceV13stringLiteralACSS_tcfC",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation23LocalizedStringResourceVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation26MeasurementFormatUnitUsageV10asProvidedACyxGvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation30NumberFormatStyleConfigurationO8GroupingV5neverAEvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation30NumberFormatStyleConfigurationO8GroupingVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation4DateV2geoiySbAC_ACtFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation4DateV2leoiySbAC_ACtFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation8CalendarV10ordinality2of2in3forSiSgAC9ComponentO_AjA4DateVtF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation8CalendarV14dateComponents2in4fromAA04DateD0VAA8TimeZoneV_AA0G0VtF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation8CalendarV6isDate_7equalTo13toGranularitySbAA0D0V_AhC9ComponentOtF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation8IndexSetV36_unconditionallyBridgeFromObjectiveCyACSo07NSIndexC0CSgFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s10Foundation8URLErrorV4CodeV8rawValueAESi_tcfC",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$sSS10FoundationE17LocalizationValueVyACSScfC",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$sSS10FoundationE8EncodingV10macOSRomanACvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo10NSURLCacheC10FoundationE14memoryCapacity04diskD09directoryABSi_SiAC3URLVSgtcfC",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$sSy10FoundationE14enumerateLines8invokingyySS_Sbztc_tF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt64V10FoundationE19_bridgeToObjectiveCSo8NSNumberCyF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt64V10FoundationE26_forceBridgeFromObjectiveC_6resultySo8NSNumberC_ABSgztFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt64V10FoundationE34_conditionallyBridgeFromObjectiveC_6resultSbSo8NSNumberC_ABSgztFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt64V10FoundationE36_unconditionallyBridgeFromObjectiveCyABSo8NSNumberCSgFZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV09ZeroValueC15DisplayStrategyV4hideAGvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV09ZeroValueC15DisplayStrategyVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV29FractionalPartDisplayStrategyV4hideAGvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV29FractionalPartDisplayStrategyVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitV7minutesAGvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVSHACMc",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVSQACMc",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV9UnitWidthV4wideAGvgZ",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleV9UnitWidthVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleVAC0dE0ACMc",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE16UnitsFormatStyleVMa",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationV10FoundationE9formattedy12FormatOutputQzxAC0D5StyleRzAB0D5InputRtzlF",
+   "kind": "function",
+   "family": "Foundation",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit011ApplicationA6PlayerC5QueueC7EntriesVMa",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit011ApplicationA6PlayerC5QueueC_10startingAtAEx_AA0aD0CADC5EntryVSgtcSTRzAK7ElementRtzlufc",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A12SubscriptionV5ErrorO16permissionDeniedyA2EmFWC",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A12SubscriptionV5ErrorO30privacyAcknowledgementRequiredyA2EmFWC",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A12SubscriptionV5ErrorOMa",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC10RepeatModeO3oneyA2EmFWC",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC15skipToNextEntryyyYaKFTjTu",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC19skipToPreviousEntryyyYaKFTjTu",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC22EntryInsertionPositionO4tailyA2GmFWC",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC22EntryInsertionPositionOMa",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV4ItemO4songyAiA4SongVcAImFWC",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV4ItemOMa",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryVMa",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC5EntryV_9startTime03endG0AgA08PlayableA4Item_p_SdSgAKtcfC",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s8MusicKit0A6PlayerC5QueueC6insert_8positionyx_AE22EntryInsertionPositionOtYaKSTRzAA08PlayableA4ItemR_7ElementQzRs_r0_lFTjTu",
+   "kind": "function",
+   "family": "MusicKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI10EdgeInsetsV2eeoiySbAC_ACtFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI12ProgressViewVA2A05EmptyD0VRs_rlEyACyAA4TextVAEGAA18LocalizedStringKeyVcAGRszrlufC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14EnvironmentKeyPAAE12_valuesEqualySb5ValueQz_AFtFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14LabeledContentVA2A4TextVRszAERs_rlE_5valueACyA2EGAA18LocalizedStringKeyV_qd__tcSyRd__lufC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14LabeledContentVA2A4ViewRzAaDR_rlE7content5labelACyxq_Gq_yXE_xyXEtcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI14NavigationLinkVAAs5NeverORs_rlE5value5labelACyxAEGqd__Sg_xyXEtcSeRd__SERd__SHRd__lufC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI15GraphicsContextV12ResolvedTextV7measure2inSo6CGSizeVAI_tF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI15GraphicsContextV12ResolvedTextVMa",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI15GraphicsContextV4draw_2at6anchoryAA4TextV_So7CGPointVAA9UnitPointVtF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI15GraphicsContextV4draw_2at6anchoryAC12ResolvedTextV_So7CGPointVAA9UnitPointVtF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI15GraphicsContextV6stroke_4with5styleyAA4PathV_AC7ShadingVAA11StrokeStyleVtF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI15GraphicsContextV7resolveyAC12ResolvedTextVAA0G0VF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI17EnvironmentValuesVy5ValueQzxmcAA0C3KeyRzluiM",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_9specifieryx_SStAA18_FormatSpecifiableRzlF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0yySSF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV13appendLiteralyySSF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV15literalCapacity18interpolationCountAESi_SitcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationVMa",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI18LocalizedStringKeyV19stringInterpolationA2C0dG0V_tcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI20ToolbarItemPlacementV18cancellationActionACvgZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI20ToolbarItemPlacementV18confirmationActionACvgZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI22ContainerRelativeShapeVN",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI28ContainerBackgroundPlacementVMa",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE09dismantlecD0_11coordinatory0cD4TypeQz_11CoordinatorQztFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE12sizeThatFits_06uiViewD07contextSo6CGSizeVSgAA08ProposedJ4SizeV_0cD4TypeQzAA0cdE7ContextVyxGtF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE13_makeViewList4view6inputsAA01_gH7OutputsVAA11_GraphValueVyxG_AA01_gH6InputsVtFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE19_identifiedViewTree2inAA011_IdentifiedgH0O0cD4TypeQz_tF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAE9_makeView4view6inputsAA01_G7OutputsVAA11_GraphValueVyxG_AA01_G6InputsVtFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI29UIViewControllerRepresentablePAAyt11CoordinatorRtzrlE04makeF0yyF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4FontV6custom_9fixedSizeACSS_12CoreGraphics7CGFloatVtFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4FontV9TextStyleO8caption2yA2EmFWC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4LinkV11destination5labelACyxG10Foundation3URLV_xyXEtcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4TextV9DateStyleV5timerAEvgZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4TextV9DateStyleVMa",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4TextV_5styleAC10Foundation4DateV_AC0F5StyleVtcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE10unredactedQryF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE10unredactedQryFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE15foregroundStyleyQrqd__AA05ShapeE0Rd__lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE15monospacedDigitQryF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE15monospacedDigitQryFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE15navigationTitleyQrAA18LocalizedStringKeyVF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE15navigationTitleyQrAA18LocalizedStringKeyVFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actions7messageQrAA18LocalizedStringKeyV_AA7BindingVySbGAA0I0Oqd__yXEqd_0_yXEtAaBRd__AaBRd_0_r0_lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actions7messageQrAA18LocalizedStringKeyV_AA7BindingVySbGAA0I0Oqd__yXEqd_0_yXEtAaBRd__AaBRd_0_r0_lFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE19containerBackground3for9alignment7contentQrAA09ContainerE9PlacementV_AA9AlignmentVqd__yXEtAaBRd__lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE19containerBackground3for9alignment7contentQrAA09ContainerE9PlacementV_AA9AlignmentVqd__yXEtAaBRd__lFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE19containerBackground_3forQrqd___AA09ContainerE9PlacementVtAA10ShapeStyleRd__lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE19containerBackground_3forQrqd___AA09ContainerE9PlacementVtAA10ShapeStyleRd__lFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE4mask9alignment_QrAA9AlignmentV_qd__yXEtAaBRd__lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE4maskyQrqd__AaBRd__lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE5alert_11isPresented7actionsQrAA18LocalizedStringKeyV_AA7BindingVySbGqd__yXEtAaBRd__lF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE5alert_11isPresented7actionsQrAA18LocalizedStringKeyV_AA7BindingVySbGqd__yXEtAaBRd__lFQOMQ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE7clipped11antialiasedQrSb_tF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewPAAE7paddingyQr12CoreGraphics7CGFloatVF",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5ColorV13RGBColorSpaceO10sRGBLinearyA2EmFWC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5ColorV_5white7opacityA2C13RGBColorSpaceO_S2dtcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5GlassV5clearACvgZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5GroupVMa",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5LabelVA2A4TextVRszAA5ImageVRs_rlE_06systemE0ACyAeGGAA18LocalizedStringKeyV_SStcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI6ButtonVA2A4TextVRszrlE_4role6actionACyAEGAA18LocalizedStringKeyV_AA0C4RoleVSgyyctcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI6ButtonVA2A4TextVRszrlE_6actionACyAEGAA18LocalizedStringKeyV_yyctcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI6ToggleVA2A4TextVRszrlE_4isOnACyAEGAA18LocalizedStringKeyV_AA7BindingVySbGtcfC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI7SectionV6create10isExpanded7content6header6footerACyxq_q0_GAA7BindingVySbGSg_q_xq0_tFZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI8GradientV4StopVN",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI8GridItemV4SizeO8flexibleyAE12CoreGraphics7CGFloatV_AItcAEmFWC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI8MaterialV4thinACvgZ",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI9BlendModeO14destinationOutyA2CmFWC",
+   "kind": "function",
+   "family": "SwiftUI",
+   "refs": 1
+  },
+  {
+   "name": "_$s5UIKit26UIListContentConfigurationV15ImagePropertiesVMa",
+   "kind": "function",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo24UIContentUnavailableViewC5UIKitE13configurationAbC0aB13ConfigurationV_tcfC",
+   "kind": "function",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo8UIButtonC5UIKitE13ConfigurationV14TitleAlignmentO7leadingyA2GmFWC",
+   "kind": "function",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIContentUnavailableView",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 1
+  },
+  {
+   "name": "_OBJC_CLASS_$_VNGenerateForegroundInstanceMaskRequest",
+   "kind": "data",
+   "family": "Vision",
+   "refs": 1
+  },
+  {
+   "name": "_OBJC_CLASS_$_VNInstanceMaskObservation",
+   "kind": "data",
+   "family": "Vision",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI28ContainerBackgroundPlacementV9WidgetKitE6widgetACvgZ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewP9WidgetKitE16widgetAccentableyQrSbF",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI4ViewP9WidgetKitE16widgetAccentableyQrSbFQOMQ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgF",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A13RenderingModeV2eeoiySbAC_ACtFZ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A13RenderingModeV9fullColorACvgZ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A13RenderingModeVMa",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A21AccentedRenderingModeV9fullColorACvgZ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A21AccentedRenderingModeVMa",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A4InfoVMa",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A6CenterC6sharedACvgZ",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$s9WidgetKit0A6CenterCMa",
+   "kind": "function",
+   "family": "WidgetKit",
+   "refs": 1
+  },
+  {
+   "name": "_$sSD6ValuesVyxq__GSlsMc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSD7_nativeSDyxq_Gs17_NativeDictionaryVyxq_Gn_tcfC",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSS9removeAll15keepingCapacityySb_tF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSTsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSa21_makeMutableAndUniqueyyF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSnyxGSlsSxRzSZ6StrideRpzrlMc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo16CGMutablePathRefa12CoreGraphicsE6addArc6center6radius10startAngle03endK09clockwise9transformySo7CGPointV_AC7CGFloatVA2NSbSo17CGAffineTransformVtF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo6CGRectVSE12CoreGraphicsMc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$sSo6CGRectVSe12CoreGraphicsMc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss10_HashTableV14occupiedBucket5afterAB0D0VAF_tF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss11_StringGutsV20fastUTF8ScalarLength10startingAtS2i_tF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss12Zip2SequenceVMa",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss12Zip2SequenceVyxq_GSTsMc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss15LazyMapSequenceVyxq_GSlsSlRzrlMc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss17_NativeDictionaryV12mutatingFind_8isUniques10_HashTableV6BucketV6bucket_Sb5foundtx_SbtF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss17_NativeDictionaryV7_insert2at3key5valueys10_HashTableV6BucketV_xnq_ntF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss17_NativeDictionaryV8capacityAByxq_GSi_tcfC",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss17_NativeDictionaryVMa",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss3zipys12Zip2SequenceVyxq_Gx_q_tSTRzSTR_r0_lF",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt32VSHsWP",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss6UInt64VSHsWP",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationVN",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$ss8DurationVs0A8ProtocolsWP",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 1
+  },
+  {
+   "name": "_$s8Dispatch0A3QoSV0B6SClassO10backgroundyA2EmFWC",
+   "kind": "function",
+   "family": "libswiftDispatch",
+   "refs": 1
+  },
+  {
+   "name": "_$s22UniformTypeIdentifiers6UTTypeV4fontACvgZ",
+   "kind": "function",
+   "family": "libswiftUniformTypeIdentifiers",
+   "refs": 1
+  },
+  {
+   "name": "_$s22UniformTypeIdentifiers6UTTypeV4heicACvgZ",
+   "kind": "function",
+   "family": "libswiftUniformTypeIdentifiers",
+   "refs": 1
+  },
+  {
+   "name": "_$sScs12ContinuationV11TerminationO9cancelledyADyxq___GAFms5ErrorR_r0_lFWC",
+   "kind": "function",
+   "family": "libswift_Concurrency",
+   "refs": 1
+  },
+  {
+   "name": "_$ss9TaskLocalC9withValue_9operation4file4lineqd__x_qd__yKXESSSutKlF",
+   "kind": "function",
+   "family": "libswift_Concurrency",
+   "refs": 1
+  },
+  {
+   "name": "_swift_taskGroup_addPending",
+   "kind": "function",
+   "family": "libswift_Concurrency",
+   "refs": 1
+  },
+  {
+   "name": "_$s17_StringProcessing5RegexV5MatchV13dynamicMemberqd__s7KeyPathCyxqd__G_tcluig",
+   "kind": "function",
+   "family": "libswift_StringProcessing",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os12OSSignpostIDV9exclusiveACvgZ",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os12OSSignposterV9subsystem8categoryACSS_SStcfC",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os12OSSignposterVMa",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os15OSSignpostErrorO9doubleEndyA2CmFWC",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os15OSSignpostErrorOMa",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os23OSSignpostIntervalStateC2id6isOpenAcA0B2IDV_Sbtcfc",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os23OSSignpostIntervalStateCMa",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  },
+  {
+   "name": "_$s2os28checkForErrorAndConsumeState5stateAA010OSSignpostD0OAA0i8IntervalG0C_tF",
+   "kind": "function",
+   "family": "libswiftos",
+   "refs": 1
+  }
+ ],
+ "dropped_native": [
+  "_vDSP_DFT_DestroySetup",
+  "_vDSP_DFT_Execute",
+  "_vDSP_DFT_zop_CreateSetup",
+  "_vDSP_maxv",
+  "_vDSP_vadd",
+  "_vDSP_vmul",
+  "_vDSP_vsq",
+  "_vImagePermuteChannels_ARGB8888",
+  "_CFErrorGetCode",
+  "_NSURLFileResourceIdentifierKey",
+  "_NSURLTotalFileSizeKey",
+  "_NSURLVolumeTotalCapacityKey",
+  "_CGContextBeginTransparencyLayerWithRect",
+  "_CGPathCreateCopy",
+  "_CGPathCreateCopyByStrokingPath",
+  "_CGPathCreateCopyBySubtractingPath",
+  "_CGPathCreateCopyByUnioningPath",
+  "_CGPathRetain",
+  "_CGRectDivide",
+  "_CTFontCopyCharacterSet",
+  "_CTFontCopyDisplayName",
+  "_CTFontCopyFullName",
+  "_CTFontManagerCreateFontDescriptorsFromURL",
+  "_CTLineGetImageBounds",
+  "_CTLineGetTrailingWhitespaceWidth",
+  "_CTRunGetAdvances",
+  "_kCTFontStyleNameAttribute",
+  "_kCTTrackingAttributeName",
+  "_CVPixelBufferGetBaseAddress",
+  "_CVPixelFormatDescriptionCreateWithPixelFormatType",
+  "_kCVPixelFormatContainsRGB",
+  "_NSFileSystemFileNumber",
+  "_OBJC_CLASS_$_NSUnitDuration",
+  "_MTKTextureLoaderOptionSRGB",
+  "_MTKTextureLoaderOptionTextureStorageMode",
+  "_MTKTextureLoaderOptionTextureUsage",
+  "_OBJC_CLASS_$_MTKTextureLoader",
+  "_kCALineCapButt",
+  "_kSecAttrAccessibleAfterFirstUnlock",
+  "_NSBaselineOffsetAttributeName",
+  "_OBJC_CLASS_$_UIApplicationShortcutIcon",
+  "_OBJC_CLASS_$_UIApplicationShortcutItem",
+  "_OBJC_CLASS_$_UIColorEffect",
+  "_OBJC_CLASS_$_UITabBarController",
+  "_OBJC_METACLASS_$_UIGestureRecognizer",
+  "_OBJC_METACLASS_$_UITapGestureRecognizer",
+  "_UIAccessibilityTraitUpdatesFrequently",
+  "_UIKeyInputDownArrow",
+  "_UIKeyInputEscape",
+  "_UIKeyInputUpArrow",
+  "_OBJC_CLASS_$_VNGeneratePersonSegmentationRequest",
+  "_OBJC_CLASS_$_VNPixelBufferObservation",
+  "__os_signpost_emit_with_name_impl",
+  "_malloc_zone_pressure_relief",
+  "_compression_stream_destroy",
+  "_compression_stream_init",
+  "_compression_stream_process"
+ ]
+}
