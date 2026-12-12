@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""
+patch_ipa.py — 一键把 iOS16 兼容补丁打到 Rex 1.3 IPA 上。
+
+做的事:
+  1. 解开 IPA
+  2. 主二进制插入 LC_LOAD_DYLIB @rpath/libiOS16Compat.dylib + libiOS16CompatExt.dylib
+  3. 重定向 import 到 compat 库
+  4. 弱链接 iOS17-only framework
+  5. 拷入 compat 两个 dylib
+  6. Info.plist MinimumOSVersion -> 16.0
+  7. 重新打包
+
+注意：解压出来的二进制仍需在 macOS/越狱环境用 codesign/ldid 重签才能安装。
+"""
+import sys, os, re, struct, json, zipfile, shutil, argparse, plistlib, io, csv
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+import rexport
+
+COMPAT = "@rpath/libiOS16Compat.dylib"
+COMPAT_EXT = "@rpath/libiOS16CompatExt.dylib"
+IOS17_ONLY = ("AppIntents", "WidgetKit", "libswiftObservation")
+
+
+def symdefs_of(path):
+    """读 Mach-O 的已定义符号集合。"""
+    b = open(path, "rb").read()
+    ncmds = struct.unpack_from("<I", b, 16)[0]
+    off, st = 32, None
+    for _ in range(ncmds):
+        c, cs = struct.unpack_from("<II", b, off)
+        if c == 0x2:
+            st = struct.unpack_from("<IIII", b, off + 8)
+        off += cs
+    so, ns, stro, _ = st
+    out = set()
+    for i in range(ns):
+        s = so + i * 16
+        strx, typ, _, _ = struct.unpack_from("<IBBH", b, s)
+        if typ & 0xE0 or (typ & 0x0e) not in (0xe, 0x2, 0xc):
+            continue
+        out.add(b[stro + strx:b.index(b"\x00", stro + strx)].decode("utf-8", "replace"))
+    return out
+
+
+def insert_dylib(mo, path_str):
+    """在 LC_CODE_SIGNATURE 前插入一条 LC_LOAD_DYLIB。返回其 ordinal。"""
+    for k, d in enumerate(mo.dylibs, 1):
+        if d["path"] == path_str:
+            return k
+    p = path_str.encode() + b"\x00"
+    p += b"\x00" * ((8 - len(p) % 8) % 8)
+    cmdsize = 24 + len(p)
+    if mo.lc_end + cmdsize > mo.first_sect_off:
+        raise SystemExit(f"LC 空间不足（需要 {cmdsize}，剩余 {mo.first_sect_off - mo.lc_end}）")
+
+    csig = None
+    off = 32
+    for _ in range(mo.ncmds):
+        cmd, cs = struct.unpack_from("<II", mo.b, off)
+        if cmd == rexport.LC_CODE_SIGNATURE:
+            csig = off
+            break
+        off += cs
+    at = csig if csig is not None else mo.lc_end
+    tail = mo.lc_end - at
+
+    lc = bytearray(cmdsize)
+    struct.pack_into("<II", lc, 0, rexport.DLC_DYLIB, cmdsize)
+    struct.pack_into("<I", lc, 8, 24)
+    struct.pack_into("<II", lc, 12, 2, 0x10000)
+    struct.pack_into("<I", lc, 20, 0x10000)
+    lc[24:24 + len(p)] = p
+
+    mo.b[at + cmdsize:at + cmdsize + tail] = mo.b[at:at + tail]
+    mo.b[at:at + cmdsize] = lc
+
+    mo.ncmds += 1
+    mo.sizeofcmds += cmdsize
+    struct.pack_into("<I", mo.b, 16, mo.ncmds)
+    struct.pack_into("<I", mo.b, 20, mo.sizeofcmds)
+    mo.lc_end += cmdsize
+    mo.dylibs = []
+    mo._scan()
+    return mo.compat_ordinal_idx(path_str)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ipa", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--compat-dir", required=True, help="含 libiOS16Compat.dylib 的目录")
+    ap.add_argument("--ext", required=True, help="libiOS16CompatExt.dylib 路径")
+    ap.add_argument("--worklist", default="work/1.3_port_worklist.csv")
+    ap.add_argument("--min-os", default="16.0")
+    a = ap.parse_args()
+
+    tmp = os.path.join(os.path.dirname(a.out) or ".", "_ipa_tmp")
+    if os.path.exists(tmp):
+        shutil.rmtree(tmp)
+    print("解包 ...")
+    with zipfile.ZipFile(a.ipa) as z:
+        z.extractall(tmp)
+
+    app = None
+    for dp, dirs, _ in os.walk(os.path.join(tmp, "Payload")):
+        for d in dirs:
+            if d.endswith(".app"):
+                app = os.path.join(dp, d)
+                break
+        if app:
+            break
+    if not app:
+        raise SystemExit("找不到 .app")
+    print("  app:", app)
+
+    exe = os.path.join(app, "Rex")
+    print("读主二进制 ...")
+    mo = rexport.MachO(rexport.rd(exe))
+    print(f"  原始 ncmds={mo.ncmds}  slack={mo.first_sect_off - mo.lc_end}")
+
+    # 目标符号
+    targets, needweak = set(), set()
+    if os.path.exists(a.worklist):
+        for row in csv.DictReader(open(a.worklist, encoding="utf-8")):
+            if row["route"] in ("NEEDS-NEW-SHIM", "reuse-compat"):
+                targets.add(row["name"])
+            if row["route"] == "NEEDS-NEW-SHIM":
+                needweak.add(row["name"])
+
+    print("插入 load commands ...")
+    ord_compat = insert_dylib(mo, COMPAT)
+    ord_ext = insert_dylib(mo, COMPAT_EXT)
+    print(f"  libiOS16Compat    ordinal={ord_compat}")
+    print(f"  libiOS16CompatExt ordinal={ord_ext}")
+
+    # 分流：ext 负责 1.3 新增缺口，compat 只负责 1.2 时代已有的覆盖
+    ext_json = None
+    for cand in ("data/symbols.json", "repo/data/symbols.json",
+                 os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", "repo", "data", "symbols.json")):
+        if os.path.exists(cand):
+            ext_json = cand
+            break
+    if not ext_json:
+        raise SystemExit("找不到 data/symbols.json（ext 库的符号清单）")
+    ext_names = {s["name"] for s in json.load(open(ext_json, encoding="utf-8"))["symbols"]}
+    print(f"  ext 清单: {ext_json}  ({len(ext_names)} 个符号)")
+
+    ext_targets = targets & ext_names
+    compat_targets = (targets - ext_targets)
+    # 兜底：compat 里确实有定义、但被分到别的类的符号，也一并指向 compat
+    compat_defs = symdefs_of(os.path.join(a.compat_dir, "libiOS16Compat.dylib"))
+    rescue = {row["name"] for row in csv.DictReader(open(a.worklist, encoding="utf-8"))
+              if row["name"] in compat_defs and row["name"] not in ext_targets} \
+        if os.path.exists(a.worklist) else set()
+    compat_targets |= rescue
+    if rescue:
+        print(f"  兜底补指向 compat: {len(rescue)} 个")
+
+    # 排除镜像内私有符号：它们靠 weak_lookup 在运行时按名字找，
+    # 由主二进制自己定义，绝不能改指向 compat（compat 里没有也永远不会有）。
+    keep_intra = {n for n in (ext_targets | compat_targets)
+                  if re.search(r"33_[0-9A-F]{20,}LL", n)}
+    if keep_intra:
+        print(f"  保留镜像内私有引用: {len(keep_intra)} 个（不改指向）")
+        ext_targets -= keep_intra
+        compat_targets -= keep_intra
+        needweak -= keep_intra
+
+    print("弱链接 iOS17-only framework ...")
+    changed = mo.weaken_ios17_frameworks()
+    for c in changed:
+        print("  ", c)
+
+    print("重定向 import ...")
+    m1, w1, _ = rexport.patch_imports(mo, compat_targets, ord_compat, needweak - ext_targets)
+    m2, w2, _ = rexport.patch_imports(mo, ext_targets, ord_ext, needweak & ext_targets)
+    print(f"   -> compat: {m1}   -> ext: {m2}   新增 weak: {w1 + w2}")
+
+    rexport.wr(exe, bytes(mo.b))
+    print("  主二进制已写出")
+
+    # 拷入 dylib
+    fw = os.path.join(app, "Frameworks")
+    os.makedirs(fw, exist_ok=True)
+    shutil.copy2(os.path.join(a.compat_dir, "libiOS16Compat.dylib"),
+                 os.path.join(fw, "libiOS16Compat.dylib"))
+    shutil.copy2(a.ext, os.path.join(fw, "libiOS16CompatExt.dylib"))
+
+    # Info.plist
+    ip = os.path.join(app, "Info.plist")
+    d = plistlib.load(open(ip, "rb"))
+    old = d.get("MinimumOSVersion")
+    d["MinimumOSVersion"] = a.min_os
+    with open(ip, "wb") as f:
+        plistlib.dump(d, f)
+    print(f"  MinimumOSVersion: {old} -> {a.min_os}")
+
+    # 打包
+    print("重新打包 ...")
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as z:
+        for dp, _, fs in os.walk(tmp):
+            for f in fs:
+                full = os.path.join(dp, f)
+                rel = os.path.relpath(full, tmp)
+                z.write(full, rel)
+    shutil.rmtree(tmp)
+
+    print(f"\n完成: {a.out}  ({os.path.getsize(a.out):,} 字节)")
+    print("注意: 需要在 macOS/越狱环境重签 (codesign -f -s - --deep 或 ldid -S) 才能安装")
+
+
+if __name__ == "__main__":
+    main()

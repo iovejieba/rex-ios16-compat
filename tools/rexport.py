@@ -16,13 +16,6 @@ import struct, sys, os, json, shutil, argparse, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import imports as imp
 import chainfix
-import sys
-
-# 确保在 Windows GBK 控制台下不因中文输出崩溃
-try:
-    sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
 
 DLC_DYLIB = 0xc
 DLC_WEAK = 0x80000018
@@ -93,8 +86,11 @@ class MachO:
         return best
 
     def compat_ordinal(self):
+        return self.compat_ordinal_idx(COMPAT_PATH)
+
+    def compat_ordinal_idx(self, path):
         for k, d in enumerate(self.dylibs, 1):
-            if d["path"] == COMPAT_PATH:
+            if d["path"] == path:
                 return k
         return None
 
