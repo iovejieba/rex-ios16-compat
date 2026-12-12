@@ -127,15 +127,19 @@ def main():
     mo = rexport.MachO(rexport.rd(exe))
     print(f"  原始 ncmds={mo.ncmds}  slack={mo.first_sect_off - mo.lc_end}")
 
-    # 目标符号：所有需要改指向的（排除 native-ok / self-framework / 已剔除的 C 符号）
+    # 目标符号：所有需要改指向的（排除 self-framework / already-compat）
+    # 注意：native-ok 的技能也会被 ext 清单覆盖 —— 因为 ext 清单是
+    # 「1.2 weak 标记 + compat 缺失」重新推导出来的，比旧 worklist 更准。
     targets, needweak = set(), set()
     if os.path.exists(a.worklist):
         for row in csv.DictReader(open(a.worklist, encoding="utf-8")):
-            if row["route"] in ("native-ok", "self-framework"):
+            if row["route"] in ("self-framework", "already-compat"):
                 continue
             targets.add(row["name"])
-            if row["route"] in ("NEEDS-NEW-SHIM", "newly-route-to-compat"):
-                needweak.add(row["name"])
+            needweak.add(row["name"])
+    # ext 清单里的符号一律纳入（哪怕 worklist 说 native-ok）
+    targets |= set(ext_names)
+    needweak |= set(ext_names)
 
     print("插入 load commands ...")
     ord_compat = insert_dylib(mo, COMPAT)
@@ -146,8 +150,8 @@ def main():
     # 分流：ext 负责 1.3 新增缺口，compat 只负责 1.2 时代已有的覆盖
     ext_json = a.manifest
     if not ext_json:
-        for cand in ("repo/data/symbols_v2.json", "data/symbols_v2.json",
-                     "repo/data/symbols.json", "data/symbols.json"):
+        for cand in ("build/symbols_v3.json", "repo/data/symbols_v3.json",
+                     "repo/data/symbols_v2.json", "data/symbols.json"):
             if os.path.exists(cand):
                 ext_json = cand
                 break
@@ -159,9 +163,10 @@ def main():
     ext_targets = targets & ext_names
     compat_targets = (targets - ext_targets)
 
-    # 已判定为 iOS16 原生就有的符号（C / 老 ObjC）：保持原样，既不路由也不改 weak。
+    # 已判定为 iOS16 原生就有的符号：保持原样，既不路由也不改 weak。
     dropped = set()
-    for cand in ("repo/data/symbols_v2.json", "data/symbols_v2.json"):
+    for cand in ("build/symbols_v3.json", "repo/data/symbols_v3.json",
+                 "repo/data/symbols_v2.json"):
         if os.path.exists(cand):
             dropped = {n for n in json.load(open(cand, encoding="utf-8"))
                        .get("dropped_native", [])}
