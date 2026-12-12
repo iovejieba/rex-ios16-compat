@@ -241,11 +241,12 @@ def build(symbols, install_name, out_path, platform_min=(16, 0, 0), sdk=(16, 0, 
                [("__const", data_off, data_size, data_off, 0)])
     lcs += seg("__LINKEDIT", link_off, link_size, link_off, link_size, VM_PROT_READ, VM_PROT_READ, [])
 
-    # LC_DYLD_INFO_ONLY：cmd+cmdsize + 10 个 uint32 = 48? 实际 40 字节（含 size/cmd）
-    # cmd,cmdsize,rebase_off,rebase_size,bind_off,bind_size,weak_bind_off,weak_bind_size,
-    # lazy_bind_off,lazy_bind_size,export_off,export_size = 12 个 uint32 = 48
+    # LC_DYLD_INFO_ONLY：12 x uint32 = 48 字节
+    # 注意 export_off/export_size 必须为 0 —— 导出信息只经
+    # LC_DYLD_EXPORTS_TRIE 提供。两处同时给会让 dyld 走进旧路径，
+    # 报 "malformed trie child, nodeOffset=0x0 out of range"。
     lcs += struct.pack("<IIIIIIIIIIII", LC_DYLD_INFO_ONLY, 48,
-                       0, 0, 0, 0, 0, 0, 0, 0, trie_off, len(trie))
+                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
     lcs += struct.pack("<IIIIII", LC_SYMTAB, 24, symtab_off, len(nlist), strtab_off, len(strtab))
     lcs += struct.pack("<II" + "I" * 18, LC_DYSYMTAB, 80,
                        0, 0,
