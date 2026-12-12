@@ -36,9 +36,15 @@ except Exception:
     pass
 
 PATCHES = [
-    # (虚拟地址,  原指令,         新指令,        说明)
-    (0x100426290, 0x2A180018, 0x52800038, "ORR W24,W0,W24 -> MOV W24,#1"),
-    (0x1004262E4, 0x12000300, 0x52800020, "AND W0,W24,#1  -> MOV W0,#1 "),
+    # ── 播放层：RexPlaybackPaidPolicy 判定 ────────────────────────────
+    # sub_10042492C 末尾，返回值直接当「是否可播」用
+    (0x100426290, 0x2A180018, 0x52800038, "playback: ORR W24,W0,W24 -> MOV W24,#1"),
+    (0x1004262E4, 0x12000300, 0x52800020, "playback: AND W0,W24,#1  -> MOV W0,#1 "),
+
+    # ── UI 层：deviceStatus（设置→PRO与授权→本设备） ──────────────────
+    # sub_1008EBD14 里授权判定失败会跳到 MOV W9,#0。
+    # 改成立即跳到 MOV W9,#1，让 W9 恒为 1（= 已授权）。
+    (0x1008EBD50, 0x360000E0, 0x14000005, "ui:       TBZ W0,#0,fail -> B success"),
 ]
 
 MH_MAGIC_64 = 0xFEEDFACF
