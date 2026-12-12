@@ -50,10 +50,20 @@ ACCESSOR = """\
 DATA_DEF = """\
     .p2align 3
     .globl  {sym}
+    .no_dead_strip {sym}
 {sep}
 {sym}:
     .space  {size}
 """
+
+
+def force_data(sym):
+    """_OBJC_CLASS_$_ / _OBJC_METACLASS_$_ 必须当数据对象导出。
+
+    它们是指向 class 结构的指针槽，生成成函数（mov/ret）会让链接器
+    把它当 ObjC 元数据丢掉，导致 iOS16 上 Symbol not found。
+    """
+    return sym.startswith(("_OBJC_CLASS_$_", "_OBJC_METACLASS_$_"))
 
 
 def main():
@@ -72,9 +82,11 @@ def main():
     out.append("// ── 代码：桩函数与 metadata accessor ──\n")
 
     for s in syms:
+        n = s["name"]
         if s["kind"] != "function":
             continue
-        n = s["name"]
+        if force_data(n):
+            continue                      # 归到下面的数据段
         if n.endswith("VMa"):
             desc = n[:-1] + "n"
             if desc in names:
@@ -84,12 +96,13 @@ def main():
         else:
             out.append(STUB_FUNC.format(sym=n, sep=""))
 
-    out.append("\n// ── 数据：元数据占位 ──\n")
+    out.append("\n// ── 数据：元数据占位 / ObjC 类指针 ──\n")
     out.append("    .data\n")
     for s in syms:
-        if s["kind"] != "data":
+        n = s["name"]
+        if s["kind"] != "data" and not force_data(n):
             continue
-        out.append(DATA_DEF.format(sym=s["name"], sep="", size=16))
+        out.append(DATA_DEF.format(sym=n, sep="", size=16))
 
     with open(a.out, "w") as f:
         f.write("\n".join(out))

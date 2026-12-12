@@ -1,19 +1,25 @@
 {
- "total": 605,
+ "total": 596,
  "kinds": {
-  "data": 262,
+  "data": 253,
   "function": 343
  },
  "families": {
   "*253*": 6,
+  "AVFoundation": 5,
   "AppIntents": 79,
+  "AuthenticationServices": 1,
+  "BackgroundTasks": 2,
+  "CoreML": 2,
   "CryptoKit": 9,
   "Foundation": 66,
   "MusicKit": 30,
   "Network": 1,
   "SwiftUI": 165,
   "Translation": 21,
-  "UIKit": 55,
+  "UIKit": 56,
+  "VideoToolbox": 5,
+  "Vision": 2,
   "WidgetKit": 16,
   "libswiftAVFoundation": 6,
   "libswiftCore": 66,
@@ -22,12 +28,8 @@
   "libswift_Concurrency": 27,
   "libswiftos": 13,
   "AVFAudio": 1,
-  "AVFoundation": 5,
-  "BackgroundTasks": 2,
   "CloudKit": 3,
-  "CoreML": 2,
   "QuartzCore": 3,
-  "VideoToolbox": 5,
   "_Translation_SwiftUI": 2,
   "libSystem.B": 2,
   "libswiftDispatch": 1,
@@ -68,6 +70,12 @@
    "name": "_$s8KSPlayer20KSComplexPlayerLayerC26hasRegisteredRemoteControl33_B3181C2628785004269C41BC3433122FLLSbvs",
    "kind": "data",
    "family": "*253*",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_AVSampleBufferVideoRenderer",
+   "kind": "data",
+   "family": "AVFoundation",
    "refs": 0
   },
   {
@@ -416,6 +424,36 @@
    "name": "_$sSS10AppIntentsE18IntentInputOptionsVMn",
    "kind": "data",
    "family": "AppIntents",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_ASWebAuthenticationSessionCallback",
+   "kind": "data",
+   "family": "AuthenticationServices",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_BGContinuedProcessingTask",
+   "kind": "data",
+   "family": "BackgroundTasks",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_BGContinuedProcessingTaskRequest",
+   "kind": "data",
+   "family": "BackgroundTasks",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_MLComputePlan",
+   "kind": "data",
+   "family": "CoreML",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_MLOptimizationHints",
+   "kind": "data",
+   "family": "CoreML",
    "refs": 0
   },
   {
@@ -1109,6 +1147,108 @@
    "refs": 0
   },
   {
+   "name": "_OBJC_CLASS_$_UIBackgroundExtensionView",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIContentUnavailableView",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIGlassContainerEffect",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIGlassEffect",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIHingeInteraction",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UISceneAccessory",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UISceneAccessoryRegistration",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIScrollEdgeEffectStyle",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIScrollEdgeElementContainerInteraction",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIViewControllerTransition",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_UIZoomTransitionOptions",
+   "kind": "data",
+   "family": "UIKit",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_VTFrameProcessor",
+   "kind": "data",
+   "family": "VideoToolbox",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_VTFrameProcessorFrame",
+   "kind": "data",
+   "family": "VideoToolbox",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_VTLowLatencyFrameInterpolationConfiguration",
+   "kind": "data",
+   "family": "VideoToolbox",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_VTLowLatencyFrameInterpolationParameters",
+   "kind": "data",
+   "family": "VideoToolbox",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_VNGenerateForegroundInstanceMaskRequest",
+   "kind": "data",
+   "family": "Vision",
+   "refs": 0
+  },
+  {
+   "name": "_OBJC_CLASS_$_VNInstanceMaskObservation",
+   "kind": "data",
+   "family": "Vision",
+   "refs": 0
+  },
+  {
    "name": "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0Vvg",
    "kind": "data",
    "family": "WidgetKit",
@@ -1415,195 +1555,33 @@
    "refs": 0
   },
   {
-   "name": "_$s10AppIntents0A6IntentP14supportedModesAA0cE0VvgZTq",
-   "kind": "data",
-   "family": "misc",
+   "name": "_AVAudioSessionRenderingModeChangeNotification",
+   "kind": "function",
+   "family": "AVFAudio",
    "refs": 0
   },
   {
-   "name": "_$s10AppIntents0A6IntentP23allowedExecutionTargetsAA0ceF0VvgZTq",
-   "kind": "data",
-   "family": "misc",
+   "name": "_AVSampleBufferDisplayLayerReadyForDisplayDidChangeNotification",
+   "kind": "function",
+   "family": "AVFoundation",
    "refs": 0
   },
   {
-   "name": "_$s10AppIntents0A6IntentPAAE14supportedModesAA0cE0VvgZ",
-   "kind": "data",
-   "family": "misc",
+   "name": "_AVSampleBufferVideoRendererDidFailToDecodeNotification",
+   "kind": "function",
+   "family": "AVFoundation",
    "refs": 0
   },
   {
-   "name": "_$s10AppIntents0A6IntentPAAE23allowedExecutionTargetsAA0ceF0VvgZ",
-   "kind": "data",
-   "family": "misc",
+   "name": "_AVSampleBufferVideoRendererDidFailToDecodeNotificationErrorKey",
+   "kind": "function",
+   "family": "AVFoundation",
    "refs": 0
   },
   {
-   "name": "_$s10Foundation4DateV2geoiySbAC_ACtFZ",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s10Foundation4DateV2leoiySbAC_ACtFZ",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s7SwiftUI5GlassV5clearACvgZ",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgF",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s7SwiftUI7SectionV6create10isExpanded7content6header6footerACyxq_q0_GAA7BindingVySbGSg_q_xq0_tFZ",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s9WidgetKit0A21AccentedRenderingModeV9fullColorACvgZ",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s9WidgetKit0A21AccentedRenderingModeVMa",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_$s9WidgetKit0A21AccentedRenderingModeVMn",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_AVSampleBufferVideoRenderer",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_BGContinuedProcessingTask",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_BGContinuedProcessingTaskRequest",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_MLComputePlan",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_MLOptimizationHints",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIBackgroundExtensionView",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIGlassContainerEffect",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIGlassEffect",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIHingeInteraction",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UISceneAccessory",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UISceneAccessoryRegistration",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIScrollEdgeEffectStyle",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIScrollEdgeElementContainerInteraction",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIViewControllerTransition",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_UIZoomTransitionOptions",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_VTFrameProcessor",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_VTFrameProcessorFrame",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_VTLowLatencyFrameInterpolationConfiguration",
-   "kind": "data",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_OBJC_CLASS_$_VTLowLatencyFrameInterpolationParameters",
-   "kind": "data",
-   "family": "misc",
+   "name": "_AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotification",
+   "kind": "function",
+   "family": "AVFoundation",
    "refs": 0
   },
   {
@@ -2132,6 +2110,24 @@
    "name": "_$s8MusicKit0A6PlayerC5QueueC6insert_8positionyx_AE22EntryInsertionPositionOtYaKSTRzAA08PlayableA4ItemR_7ElementQzRs_r0_lFTjTu",
    "kind": "function",
    "family": "MusicKit",
+   "refs": 0
+  },
+  {
+   "name": "_CADynamicRangeHigh",
+   "kind": "function",
+   "family": "QuartzCore",
+   "refs": 0
+  },
+  {
+   "name": "_CADynamicRangeStandard",
+   "kind": "function",
+   "family": "QuartzCore",
+   "refs": 0
+  },
+  {
+   "name": "_CAToneMapModeAutomatic",
+   "kind": "function",
+   "family": "QuartzCore",
    "refs": 0
   },
   {
@@ -3083,6 +3079,12 @@
    "refs": 0
   },
   {
+   "name": "_kVTVideoDecoderSpecification_RequireHardwareAcceleratedVideoDecoder",
+   "kind": "function",
+   "family": "VideoToolbox",
+   "refs": 0
+  },
+  {
    "name": "_$s7SwiftUI28ContainerBackgroundPlacementV9WidgetKitE6widgetACvgZ",
    "kind": "function",
    "family": "WidgetKit",
@@ -3146,6 +3148,18 @@
    "name": "_$s7SwiftUI4ViewP013_Translation_aB0E15translationTask_6actionQr0D00D7SessionC13ConfigurationVSg_yAIYactFQOMQ",
    "kind": "function",
    "family": "_Translation_SwiftUI",
+   "refs": 0
+  },
+  {
+   "name": "_os_release",
+   "kind": "function",
+   "family": "libSystem.B",
+   "refs": 0
+  },
+  {
+   "name": "_voucher_adopt",
+   "kind": "function",
+   "family": "libSystem.B",
    "refs": 0
   },
   {
@@ -3407,6 +3421,18 @@
    "refs": 0
   },
   {
+   "name": "_swift_coroFrameAlloc",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 0
+  },
+  {
+   "name": "_swift_willThrowTypedImpl",
+   "kind": "function",
+   "family": "libswiftCore",
+   "refs": 0
+  },
+  {
    "name": "_$s8Dispatch0A3QoSV0B6SClassO10backgroundyA2EmFWC",
    "kind": "function",
    "family": "libswiftDispatch",
@@ -3527,6 +3553,12 @@
    "refs": 0
   },
   {
+   "name": "_swift_task_isCancelledWithFlags",
+   "kind": "function",
+   "family": "libswift_Concurrency",
+   "refs": 0
+  },
+  {
    "name": "_$s17_StringProcessing5RegexV5MatchV13dynamicMemberqd__s7KeyPathCyxqd__G_tcluig",
    "kind": "function",
    "family": "libswift_StringProcessing",
@@ -3578,90 +3610,6 @@
    "name": "_$s2os28checkForErrorAndConsumeState5stateAA010OSSignpostD0OAA0i8IntervalG0C_tF",
    "kind": "function",
    "family": "libswiftos",
-   "refs": 0
-  },
-  {
-   "name": "_AVAudioSessionRenderingModeChangeNotification",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_AVSampleBufferDisplayLayerReadyForDisplayDidChangeNotification",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_AVSampleBufferVideoRendererDidFailToDecodeNotification",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_AVSampleBufferVideoRendererDidFailToDecodeNotificationErrorKey",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotification",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_CADynamicRangeHigh",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_CADynamicRangeStandard",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_CAToneMapModeAutomatic",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_kVTVideoDecoderSpecification_RequireHardwareAcceleratedVideoDecoder",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_os_release",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_swift_coroFrameAlloc",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_swift_task_isCancelledWithFlags",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_swift_willThrowTypedImpl",
-   "kind": "function",
-   "family": "misc",
-   "refs": 0
-  },
-  {
-   "name": "_voucher_adopt",
-   "kind": "function",
-   "family": "misc",
    "refs": 0
   }
  ],
