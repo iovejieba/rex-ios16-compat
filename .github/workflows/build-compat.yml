@@ -1,0 +1,104 @@
+name: build-compat
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'data/**'
+      - '.github/workflows/**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # ── 纯 Python 生成路径：不需要任何 Apple 工具链 ──────────────────────────
+  generate:
+    name: 生成 libiOS16CompatExt.dylib (纯 Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 构建
+        run: |
+          python tools/mkdylib.py \
+            --symbols data/symbols.json \
+            --out build/libiOS16CompatExt.dylib \
+            --verify \
+            --report build/build_report.json
+
+      - name: 结构自检
+        run: python tools/selfcheck.py build/libiOS16CompatExt.dylib data/symbols.json
+
+      - name: 与仓库内基线比对（可复现性）
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, sys
+          rep = json.load(open("build/build_report.json"))
+          base = json.load(open("data/build_report.json"))
+          print("新:", rep["sha256"])
+          print("旧:", base["sha256"])
+          if rep["sha256"] != base["sha256"]:
+              print("::warning::输出与基线不一致，可能是符号清单变了")
+          else:
+              print("可复现：完全一致")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libiOS16CompatExt
+          path: build/libiOS16CompatExt.dylib
+          if-no-files-found: error
+
+  # ── 交叉编译路径：clang + ld64.lld 生成对照物 ───────────────────────────
+  # 说明：桩函数不引用任何外部符号，因此不需要 iOS SDK，
+  #       只靠 clang 的 arm64-apple-ios target + ld64.lld 即可。
+  crosscheck:
+    name: 交叉编译对照 (clang/ld64.lld)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 LLVM
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld llvm
+
+      - name: 版本
+        run: |
+          clang --version | head -1
+          ld64.lld --version || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 生成汇编 + 链接
+        run: |
+          python tools/gen_asm.py \
+            --symbols data/symbols.json \
+            --out build/gen.s
+          clang -target arm64-apple-ios16.0 -c build/gen.s -o build/gen.o
+          ld64.lld -arch arm64 -platform_version ios 16.0 16.0 \
+            -dylib -install_name @rpath/libiOS16CompatExt.dylib \
+            -undefined dynamic_lookup \
+            -o build/libiOS16CompatExt.clang.dylib build/gen.o || \
+            echo "::warning::ld64.lld 链接失败（不影响纯 Python 路径）"
+
+      - name: 对比两者导出符号集
+        run: |
+          python tools/compare_dylibs.py \
+            build/libiOS16CompatExt.dylib \
+            build/libiOS16CompatExt.clang.dylib \
+            data/symbols.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clang-crosscheck
+          path: build/*.dylib
+          if-no-files-found: warn
