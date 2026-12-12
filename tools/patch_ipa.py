@@ -194,6 +194,15 @@ def main():
     for c in changed:
         print("  ", c)
 
+    print("降低 LC_BUILD_VERSION minos ...")
+    mv = tuple(int(x) for x in a.min_os.split(".")) + (0, 0, 0)
+    old_minos = mo.lower_minos(mv[:3])
+    if old_minos is not None:
+        print(f"  minos: {old_minos >> 16}.{(old_minos >> 8) & 0xff}.{old_minos & 0xff}"
+              f" -> {mv[0]}.{mv[1]}.{mv[2]}")
+    else:
+        print("  未找到 LC_BUILD_VERSION / VERSION_MIN_IPHONEOS")
+
     print("重定向 import ...")
     m1, w1, _ = rexport.patch_imports(mo, compat_targets, ord_compat, needweak - ext_targets)
     m2, w2, _ = rexport.patch_imports(mo, ext_targets, ord_ext, needweak & ext_targets)
@@ -201,6 +210,35 @@ def main():
 
     rexport.wr(exe, bytes(mo.b))
     print("  主二进制已写出")
+
+    # 其余 Mach-O（appex / framework）也要降 minos + 弱链接 iOS17 库
+    mv = tuple(int(x) for x in a.min_os.split(".")) + (0, 0, 0)
+    lowered = []
+    for dp, _, fs in os.walk(app):
+        for f in fs:
+            p = os.path.join(dp, f)
+            if p == exe or f.endswith((".plist", ".json", ".png", ".jpg", ".car")):
+                continue
+            try:
+                if os.path.getsize(p) < 4096:
+                    continue
+                with open(p, "rb") as fh:
+                    head = fh.read(4)
+                if head != b"\xcf\xfa\xed\xfe":
+                    continue
+                sub = rexport.MachO(rexport.rd(p))
+                touched = sub.lower_minos(mv[:3]) is not None
+                if sub.weaken_ios17_frameworks():
+                    touched = True
+                if touched:
+                    rexport.wr(p, bytes(sub.b))
+                    lowered.append(os.path.relpath(p, app))
+            except Exception:
+                continue
+    if lowered:
+        print(f"  其他 Mach-O 处理（minos + 弱链接）: {len(lowered)} 个")
+        for x in lowered[:10]:
+            print("   ", x)
 
     # 拷入 dylib
     fw = os.path.join(app, "Frameworks")

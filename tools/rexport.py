@@ -25,6 +25,7 @@ LC_CODE_SIGNATURE = 0x1d
 
 # iOS16 上不存在的 framework / overlay —— 必须弱链接，否则 dyld 直接失败
 IOS17_ONLY = ("AppIntents", "WidgetKit", "libswiftObservation",
+              "Symbols", "TipKit",
               "libswiftIntents", "libswiftDataDetection")
 
 
@@ -141,6 +142,31 @@ class MachO:
         self.dylibs = []
         self._scan()
         return self.compat_ordinal()
+
+    def lower_minos(self, version=(16, 0, 0)):
+        """把 LC_BUILD_VERSION 的 minos 降下来。
+
+        dyld 会校验这个字段：`built for iOS 17.0 which is newer than running OS`
+        就是因为它。只改 Info.plist 不够。
+        """
+        target = (version[0] << 16) | (version[1] << 8) | version[2]
+        old = None
+        off = 32
+        for _ in range(self.ncmds):
+            cmd, cs = struct.unpack_from("<II", self.b, off)
+            if cmd == 0x32:                       # LC_BUILD_VERSION
+                plat, minos, sdk, ntools = struct.unpack_from("<IIII", self.b, off + 8)
+                old = minos
+                if minos > target:
+                    struct.pack_into("<I", self.b, off + 12, target)
+                    # SDK 值保持原样（dyld 不校验它）
+            elif cmd == 0x25:                     # VERSION_MIN_IPHONEOS
+                v = struct.unpack_from("<I", self.b, off + 8)[0]
+                old = v
+                if v > target:
+                    struct.pack_into("<I", self.b, off + 8, target)
+            off += cs
+        return old
 
     def weaken_ios17_frameworks(self):
         """把 iOS17 专属 framework 改成 LOAD_WEAK_DYLIB（原地改 cmd 值）。"""
