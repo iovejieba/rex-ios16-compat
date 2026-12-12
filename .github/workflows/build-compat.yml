@@ -79,22 +79,20 @@ jobs:
 
       - name: 生成汇编 + 链接
         run: |
-          python tools/gen_asm.py \
-            --symbols data/symbols.json \
-            --out build/gen.s
+          set -x
+          python tools/mkdylib.py --symbols data/symbols.json \
+            --out build/py.dylib --verify
+          python tools/gen_asm.py --symbols data/symbols.json --out build/gen.s
           clang -target arm64-apple-ios16.0 -c build/gen.s -o build/gen.o
           ld64.lld -arch arm64 -platform_version ios 16.0 16.0 \
             -dylib -install_name @rpath/libiOS16CompatExt.dylib \
             -undefined dynamic_lookup \
-            -o build/libiOS16CompatExt.clang.dylib build/gen.o || \
-            echo "::warning::ld64.lld 链接失败（不影响纯 Python 路径）"
+            -o build/clang.dylib build/gen.o
+          ls -la build/
 
       - name: 对比两者导出符号集
         run: |
-          python tools/compare_dylibs.py \
-            build/libiOS16CompatExt.dylib \
-            build/libiOS16CompatExt.clang.dylib \
-            data/symbols.json || true
+          python tools/compare_dylibs.py build/py.dylib build/clang.dylib data/symbols.json
 
       - uses: actions/upload-artifact@v4
         if: always()
