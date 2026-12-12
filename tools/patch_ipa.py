@@ -130,8 +130,8 @@ def main():
     # ext 清单优先
     ext_json = a.manifest
     if not ext_json:
-        for cand in ("build/symbols_v3.json", "repo/data/symbols_v3.json",
-                     "repo/data/symbols_v2.json", "data/symbols.json"):
+        for cand in ("build/symbols_final.json", "data/symbols.json",
+                     "repo/data/symbols.json", "build/symbols_v3.json"):
             if os.path.exists(cand):
                 ext_json = cand
                 break
@@ -174,8 +174,8 @@ def main():
     compat_targets = (targets - ext_targets)
     # 已判定为 iOS16 原生就有的符号：保持原样，既不路由也不改 weak。
     dropped = set()
-    for cand in ("build/symbols_v3.json", "repo/data/symbols_v3.json",
-                 "repo/data/symbols_v2.json"):
+    for cand in ("build/symbols_final.json", "data/symbols.json",
+                 "repo/data/symbols.json"):
         if os.path.exists(cand):
             dropped = {n for n in json.load(open(cand, encoding="utf-8"))
                        .get("dropped_native", [])}
