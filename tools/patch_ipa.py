@@ -127,27 +127,7 @@ def main():
     mo = rexport.MachO(rexport.rd(exe))
     print(f"  原始 ncmds={mo.ncmds}  slack={mo.first_sect_off - mo.lc_end}")
 
-    # 目标符号：所有需要改指向的（排除 self-framework / already-compat）
-    # 注意：native-ok 的技能也会被 ext 清单覆盖 —— 因为 ext 清单是
-    # 「1.2 weak 标记 + compat 缺失」重新推导出来的，比旧 worklist 更准。
-    targets, needweak = set(), set()
-    if os.path.exists(a.worklist):
-        for row in csv.DictReader(open(a.worklist, encoding="utf-8")):
-            if row["route"] in ("self-framework", "already-compat"):
-                continue
-            targets.add(row["name"])
-            needweak.add(row["name"])
-    # ext 清单里的符号一律纳入（哪怕 worklist 说 native-ok）
-    targets |= set(ext_names)
-    needweak |= set(ext_names)
-
-    print("插入 load commands ...")
-    ord_compat = insert_dylib(mo, COMPAT)
-    ord_ext = insert_dylib(mo, COMPAT_EXT)
-    print(f"  libiOS16Compat    ordinal={ord_compat}")
-    print(f"  libiOS16CompatExt ordinal={ord_ext}")
-
-    # 分流：ext 负责 1.3 新增缺口，compat 只负责 1.2 时代已有的覆盖
+    # ext 清单优先
     ext_json = a.manifest
     if not ext_json:
         for cand in ("build/symbols_v3.json", "repo/data/symbols_v3.json",
@@ -160,9 +140,38 @@ def main():
     ext_names = {s["name"] for s in json.load(open(ext_json, encoding="utf-8"))["symbols"]}
     print(f"  ext 清单: {ext_json}  ({len(ext_names)} 个符号)")
 
+    # 目标符号：只处理确实需要改指向的。
+    # native-ok = 1.2 强绑定直连过，iOS16 确实有，绝不能动。
+    targets, needweak = set(), set()
+    if os.path.exists(a.worklist):
+        for row in csv.DictReader(open(a.worklist, encoding="utf-8")):
+            if row["route"] in ("native-ok", "self-framework", "already-compat"):
+                continue
+            targets.add(row["name"])
+            needweak.add(row["name"])
+
+    print("插入 load commands ...")
+    ord_compat = insert_dylib(mo, COMPAT)
+    ord_ext = insert_dylib(mo, COMPAT_EXT)
+
+    # iOS16 上 Swift overlay 是独立 dylib；新 SDK 把它们并进 framework 了。
+    # 1.2 的补丁就是靠追加这三条 LC_LOAD_DYLIB + 改 import 指向解决的。
+    OVERLAYS = {
+        "libswiftUIKit": "/usr/lib/swift/libswiftUIKit.dylib",
+        "libswiftNetwork": "/usr/lib/swift/libswiftNetwork.dylib",
+        "libswiftPhotosUI": "/usr/lib/swift/libswiftPhotosUI.dylib",
+    }
+    ord_overlay = {}
+    for key, path in OVERLAYS.items():
+        ord_overlay[key] = insert_dylib(mo, path)
+    print(f"  libiOS16Compat    ordinal={ord_compat}")
+    print(f"  libiOS16CompatExt ordinal={ord_ext}")
+    for k, v in ord_overlay.items():
+        print(f"  {k:<18} ordinal={v}")
+
+    # 分流：ext 负责 1.3 新增缺口，compat 只负责 1.2 时代已有的覆盖
     ext_targets = targets & ext_names
     compat_targets = (targets - ext_targets)
-
     # 已判定为 iOS16 原生就有的符号：保持原样，既不路由也不改 weak。
     dropped = set()
     for cand in ("build/symbols_v3.json", "repo/data/symbols_v3.json",
@@ -211,7 +220,21 @@ def main():
     print("重定向 import ...")
     m1, w1, _ = rexport.patch_imports(mo, compat_targets, ord_compat, needweak - ext_targets)
     m2, w2, _ = rexport.patch_imports(mo, ext_targets, ord_ext, needweak & ext_targets)
-    print(f"   -> compat: {m1}   -> ext: {m2}   新增 weak: {w1 + w2}")
+
+    # 把 overlay 符号从 framework 拨回 /usr/lib/swift/ 下的 overlay dylib
+    ovl_map = {"libswiftUIKit": set(), "libswiftNetwork": set(), "libswiftPhotosUI": set()}
+    ovl_file = "work/overlay_map.json"
+    if os.path.exists(ovl_file):
+        for e in json.load(open(ovl_file, encoding="utf-8")):
+            key = e["overlay"].replace(".dylib", "")
+            if key in ovl_map:
+                ovl_map[key].add(e["sym"])
+    m3 = 0
+    for key, syms in ovl_map.items():
+        if syms and ord_overlay.get(key):
+            mm, _, _ = rexport.patch_imports(mo, syms, ord_overlay[key], set())
+            m3 += mm
+    print(f"  -> compat: {m1}   -> ext: {m2}   -> overlay: {m3}   新增 weak: {w1 + w2}")
 
     rexport.wr(exe, bytes(mo.b))
     print("  主二进制已写出")
